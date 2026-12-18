@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SKOOL | Admin</title>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/admin.css"></head>
+<body data-role="admin" class="role-admin">
+<div class="app"><aside class="sidebar"><div class="brand"><span class="brand-mark">S</span> SKOOL</div>
+<div class="side-label">WORKSPACE</div><nav class="nav"><a href="#" data-section="overview" data-label="Overview" class="active"><span class="nav-icon">⌂</span>Overview</a>
+<a href="#" data-section="students" data-label="Students" class=""><span class="nav-icon">♙</span>Students</a>
+<a href="#" data-section="teachers" data-label="Teachers" class=""><span class="nav-icon">♧</span>Teachers</a>
+<a href="#" data-section="attendance" data-label="Attendance" class=""><span class="nav-icon">◷</span>Attendance</a>
+<a href="#" data-section="results" data-label="Academic results" class=""><span class="nav-icon">▤</span>Academic results</a>
+<a href="#" data-section="announcements" data-label="Announcements" class=""><span class="nav-icon">◉</span>Announcements</a>
+<a href="#" data-section="calendar" data-label="Academic calendar" class=""><span class="nav-icon">▦</span>Academic calendar</a>
+<a href="#" data-section="reports" data-label="Reports" class=""><span class="nav-icon">▥</span>Reports</a>
+<a href="#" data-section="settings" data-label="Settings" class=""><span class="nav-icon">⚙</span>Settings</a></nav>
+<div class="side-bottom"><nav class="nav"><button data-logout><span class="nav-icon">↪</span>Sign out</button></nav></div></aside>
+<main class="main"><header class="topbar"><div style="display:flex;gap:12px;align-items:center"><button class="btn ghost mobile-menu" data-mobile-menu>☰</button><div><div class="eyebrow">SKOOL / Admin</div><h1 class="page-title" id="pageTitle">Overview</h1></div></div>
+<div class="userbox"><div class="avatar" id="userInitial">U</div><div class="user-meta"><strong id="userName">User</strong><small id="userTitle">Account</small></div></div></header>
+<div id="toast" style="position:fixed;right:24px;bottom:24px;background:#14213d;color:#fff;padding:13px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20;font-size:13px"></div>
+<style>#toast.show{opacity:1!important}</style>
+
+<section id="overview" class="content-section active">
+ <div class="grid stats">
+  <div class="card"><div class="stat-label">Total students</div><div class="stat-value">1,248</div><div class="stat-note">↑ 4.8% this term</div></div>
+  <div class="card"><div class="stat-label">Teaching staff</div><div class="stat-value">68</div><div class="stat-note">Across all departments</div></div>
+  <div class="card"><div class="stat-label">Attendance today</div><div class="stat-value">94.6%</div><div class="stat-note">↑ 1.2% this week</div></div>
+  <div class="card"><div class="stat-label">Active classes</div><div class="stat-value">32</div><div class="stat-note">Primary and secondary</div></div>
+ </div>
+ <div class="grid section-grid"><div class="card"><div class="card-head"><h3>Student overview</h3><span class="pill blue">Mock data</span></div><div id="adminStudentTable"></div></div>
+ <div class="card"><div class="card-head"><h3>Latest announcements</h3><span class="muted">School updates</span></div><div id="adminAnnouncements" class="list"></div></div></div>
+</section>
+<section id="students" class="content-section"><div class="card"><div class="card-head"><h3>Student directory</h3><span class="muted">Sample records</span></div><div class="toolbar"><input id="studentSearch" placeholder="Search students..."></div><div id="studentDirectory"></div></div></section>
+<section id="teachers" class="content-section"><div class="card"><div class="card-head"><h3>Teaching staff</h3><span class="muted">Sample records</span></div><div id="teacherDirectory"></div></div></section>
+<section id="attendance" class="content-section"><div class="card"><div class="card-head"><h3>Attendance overview</h3></div><div class="grid stats"><div class="card"><div class="stat-label">Present</div><div class="stat-value">1,181</div></div><div class="card"><div class="stat-label">Absent</div><div class="stat-value">49</div></div><div class="card"><div class="stat-label">Late</div><div class="stat-value">18</div></div><div class="card"><div class="stat-label">Attendance rate</div><div class="stat-value">94.6%</div></div></div><p class="muted">Illustrative school-wide figures for the demo.</p></div></section>
+<section id="results" class="content-section"><div class="card"><div class="card-head"><h3>Academic performance</h3></div><div id="adminResults"></div></div></section>
+<section id="announcements" class="content-section"><div class="card"><div class="card-head"><h3>School announcements</h3><button class="btn" id="newAnnouncement">＋ New announcement</button></div><div id="announcementList" class="list"></div></div></section>
+<section id="calendar" class="content-section"><div class="card"><div class="card-head"><h3>Academic calendar</h3></div><div class="list"><div class="list-item"><div class="list-dot">📘</div><div><strong>Revision week</strong><small>15–19 December 2026</small></div></div><div class="list-item"><div class="list-dot">📝</div><div><strong>End-of-term examinations</strong><small>5–16 January 2027</small></div></div><div class="list-item"><div class="list-dot">🎓</div><div><strong>Term closes</strong><small>23 January 2027</small></div></div></div></div></section>
+<section id="reports" class="content-section"><div class="card"><div class="card-head"><h3>Reports</h3></div><p class="muted">Quick school snapshot based on demonstration data.</p><div id="reportSummary"></div><button class="btn secondary" id="exportStudents">Export student list (CSV)</button></div></section>
+<section id="settings" class="content-section"><div class="card"><h3>Workspace settings</h3><p class="muted">This demo represents one school. Role permissions and school profile settings would be configured here in a connected backend.</p><div class="notice">Class creation and class allocation are intentionally not part of the administrator tools in this prototype.</div></div></section>
+
+</main></div>
+<script src="../js/data.js"></script><script src="../js/main.js"></script><script src="../js/admin.js"></script>
+</body></html>

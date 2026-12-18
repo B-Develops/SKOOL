@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SKOOL | Student</title>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/student.css"></head>
+<body data-role="student" class="role-student">
+<div class="app"><aside class="sidebar"><div class="brand"><span class="brand-mark">S</span> SKOOL</div>
+<div class="side-label">WORKSPACE</div><nav class="nav"><a href="#" data-section="overview" data-label="Overview" class="active"><span class="nav-icon">⌂</span>Overview</a>
+<a href="#" data-section="classes" data-label="My classes" class=""><span class="nav-icon">▦</span>My classes</a>
+<a href="#" data-section="timetable" data-label="Timetable" class=""><span class="nav-icon">◷</span>Timetable</a>
+<a href="#" data-section="assignments" data-label="Assignments" class=""><span class="nav-icon">▤</span>Assignments</a>
+<a href="#" data-section="performance" data-label="My performance" class=""><span class="nav-icon">▥</span>My performance</a>
+<a href="#" data-section="attendance" data-label="Attendance" class=""><span class="nav-icon">✓</span>Attendance</a>
+<a href="#" data-section="discussions" data-label="Discussions" class=""><span class="nav-icon">☷</span>Discussions</a>
+<a href="#" data-section="messages" data-label="Messages" class=""><span class="nav-icon">✉</span>Messages</a>
+<a href="#" data-section="announcements" data-label="Announcements" class=""><span class="nav-icon">◉</span>Announcements</a></nav>
+<div class="side-bottom"><nav class="nav"><button data-logout><span class="nav-icon">↪</span>Sign out</button></nav></div></aside>
+<main class="main"><header class="topbar"><div style="display:flex;gap:12px;align-items:center"><button class="btn ghost mobile-menu" data-mobile-menu>☰</button><div><div class="eyebrow">SKOOL / Student</div><h1 class="page-title" id="pageTitle">Overview</h1></div></div>
+<div class="userbox"><div class="avatar" id="userInitial">U</div><div class="user-meta"><strong id="userName">User</strong><small id="userTitle">Account</small></div></div></header>
+<div id="toast" style="position:fixed;right:24px;bottom:24px;background:#14213d;color:#fff;padding:13px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20;font-size:13px"></div>
+<style>#toast.show{opacity:1!important}</style>
+
+<section id="overview" class="content-section active"><div class="notice">Good to see you, Peter. Here's your learning snapshot for this week.</div><div class="grid stats"><div class="card"><div class="stat-label">Current average</div><div class="stat-value">84%</div><div class="stat-note">↑ 3% from last term</div></div><div class="card"><div class="stat-label">Attendance</div><div class="stat-value">96%</div><div class="stat-note">Great consistency</div></div><div class="card"><div class="stat-label">Assignments due</div><div class="stat-value">2</div><div class="stat-note">One due tomorrow</div></div><div class="card"><div class="stat-label">Class</div><div class="stat-value">SS 2</div><div class="stat-note">2026/2027 session</div></div></div><div class="grid section-grid"><div class="card"><div class="card-head"><h3>Upcoming assignments</h3><a href="#" data-section="assignments" class="muted">View all</a></div><div id="studentUpcoming"></div></div><div class="card"><div class="card-head"><h3>Latest updates</h3></div><div id="studentNews" class="list"></div></div></div></section>
+<section id="classes" class="content-section"><div class="card"><div class="card-head"><h3>My learning space</h3></div><div class="grid stats"><div class="card"><div class="stat-label">Mathematics</div><div class="stat-value">84%</div><span class="pill green">Strong</span></div><div class="card"><div class="stat-label">Physics</div><div class="stat-value">82%</div><span class="pill green">Strong</span></div><div class="card"><div class="stat-label">English</div><div class="stat-value">77%</div><span class="pill blue">Good</span></div><div class="card"><div class="stat-label">Chemistry</div><div class="stat-value">72%</div><span class="pill blue">Good</span></div></div><p class="muted">Your class learning space includes subject resources and class discussions.</p></div></section>
+<section id="timetable" class="content-section"><div class="card"><div class="card-head"><h3>My timetable</h3></div><div id="studentTimetable"></div></div></section>
+<section id="assignments" class="content-section"><div class="card"><div class="card-head"><h3>My assignments</h3></div><div id="studentAssignments"></div></div></section>
+<section id="performance" class="content-section"><div class="card"><div class="card-head"><h3>My performance</h3><span class="pill blue">Term 1</span></div><div id="studentResults"></div></div></section>
+<section id="attendance" class="content-section"><div class="card"><div class="card-head"><h3>My attendance</h3></div><div class="grid stats"><div class="card"><div class="stat-label">Present</div><div class="stat-value">48</div></div><div class="card"><div class="stat-label">Absent</div><div class="stat-value">2</div></div><div class="card"><div class="stat-label">Late</div><div class="stat-value">1</div></div><div class="card"><div class="stat-label">Rate</div><div class="stat-value">96%</div></div></div></div></section>
+<section id="discussions" class="content-section"><div class="card"><div class="card-head"><h3>Class discussions</h3><button class="btn" id="newDiscussion">＋ Start discussion</button></div><div id="studentDiscussions" class="list"></div></div></section>
+<section id="messages" class="content-section"><div class="card"><div class="card-head"><h3>Student messages</h3><span class="pill amber">School-moderated demo</span></div><div class="notice">Messaging is a sample feature. In a real school deployment, messages should include reporting, moderation and school-controlled permissions.</div><div id="studentMessages" class="list"></div><form id="messageForm" class="toolbar"><input id="messageText" placeholder="Write a class message..." required><button class="btn">Send</button></form></div></section>
+<section id="announcements" class="content-section"><div class="card"><div class="card-head"><h3>School announcements</h3></div><div id="studentAnnouncements" class="list"></div></div></section>
+
+</main></div>
+<script src="../js/data.js"></script><script src="../js/main.js"></script><script src="../js/student.js"></script>
+</body></html>
